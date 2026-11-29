@@ -2,7 +2,7 @@ from pathlib import Path
 from nicegui import ui
 import pandas as pd
 from astar import astar_algorithm
-from database import login, register_user, update_user
+from database import login, register_user, update_user, update_favorites
 
 # Ruta automática hacia la carpeta 'data' (sube un nivel desde 'src' y entra en 'data')
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -46,7 +46,7 @@ def actualizar_timeline_drawer(ruta, tiempo):
             ui.icon('directions_subway',color='#f59e0b').classes('text-2xl')
             ui.label(f'Tiempo total: {tiempo} minutos').classes('text-xl font-bold text-amber-500')
         #Tarjeta interior con scroll para las paradas de la ruta
-        with ui.scroll_area().classes('w-full flex-grow rounded-xl p-4').style('background-color: #1e293b;'):
+        with ui.scroll_area().classes('w-full flex-grow rounded-xl p-4').style('background-color: #0f172a;'):
             with ui.column().classes('w-full gap-0'):
                 linea_anterior=None
                 for i, estacion in enumerate(ruta):
@@ -87,17 +87,82 @@ def actualizar_timeline_drawer(ruta, tiempo):
 
 usuario_actual = None  # Variable global para almacenar el usuario que ha iniciado sesión
 
+FAVORITOS_CONFIG = [
+    ('fav_house', 'Casa', 'house'),
+    ('fav_work', 'Trabajo', 'work'),
+    ('fav_1', 'Favorita 1', 'star'),
+    ('fav_2', 'Favorita 2', 'star'),
+]
+campo_fav_editando=None
+
+def abrir_editor_favorito(campo, etiqueta, valor_actual):
+    global campo_fav_editando
+    campo_fav_editando = campo
+    lbl_fav_titulo.set_text(f'Configurar parada: {etiqueta}')
+    select_fav_estacion.set_value(valor_actual)
+    dialog_favorito.open()
+
+def guardar_favorito():
+    global usuario_actual
+    if not usuario_actual or not campo_fav_editando:
+        return
+    estacion = select_fav_estacion.value
+    actualizado = update_favorites(usuario_actual.id, campo_fav_editando, estacion)
+    if actualizado:
+        usuario_actual = actualizado
+        panel_usuario.refresh()
+        ui.notify('Parada favorita guardad', type='positive')
+    dialog_favorito.close()
+
+favoritos_abierto = False
+
 @ui.refreshable
 def panel_usuario():
-    with ui.row().classes('w-full items-center justify-between bg-slate-900 p-2 rounded-lg border-slate-700'):
-        if usuario_actual is None:
-            ui.label('Modo: Invitado').classes('text-xs text-slate-300')
-            ui.button('Iniciar sesión', icon = 'login', on_click=lambda: dialog_login.open())\
-            .props('dense flat').classes('text-amber-400 text-xs')
-        else:
-            ui.label(f'Bienvenido, {usuario_actual.name}').classes('text-xs font-bold text-white truncate')
-            ui.button('Cuenta', icon='manage_accounts', on_click=abrir_cuenta)\
+    global favoritos_abierto
+    with ui.column().classes('w-full gap-2'):
+        #Barra superior de sesión/cuenta
+        with ui.row().classes('w-full items-center justify-between bg-slate-900 p-2 rounded-lg border-slate-700'):
+            if usuario_actual is None:
+                ui.label('Modo: Invitado').classes('text-xs text-slate-300')
+                ui.button('Iniciar sesión', icon = 'login', on_click=lambda: dialog_login.open())\
                 .props('dense flat').classes('text-amber-400 text-xs')
+            else:
+                ui.label(f'Bienvenido, {usuario_actual.name}').classes('text-xs font-bold text-white truncate')
+                ui.button('Cuenta', icon='manage_accounts', on_click=abrir_cuenta)\
+                    .props('dense flat').classes('text-amber-400 text-xs')
+        
+        #Lista de 4 paradas favoritas
+        if usuario_actual is not None:
+            with ui.expansion(
+                'Mis paradas favoritas',
+                icon='star',
+                value=favoritos_abierto,
+                on_value_change=lambda e: globals().update(favoritos_abierto=e.value)
+            ).props('dense header-class="text-xs font-semibold text-amber-400 px-3 py-2"').classes(
+                'w-full bg-slate-900 rounded-lg border border-slate-700 text-white'
+            ):
+                with ui.column().classes('w-full p-2 pt-0 gap-1.5'):
+                    for campo, etiqueta, icono in FAVORITOS_CONFIG:
+                        estacion_guardada=getattr(usuario_actual, campo, None)
+                        with ui.row().classes('w-full items-center justify-between no-wrap bg-slate-800/80 px-2 py-1 rounded'):
+                            #Zona 
+                            accion_click = (
+                                (lambda est = estacion_guardada: abrir_dialogo_estacion(est))
+                                if estacion_guardada
+                                else (lambda c=campo, et=etiqueta: abrir_editor_favorito(c,et,None))
+                            )
+                            with ui.row().on('click',accion_click).classes('items-center gap-2 flex-grow min-w-0 cursor-pointer'):
+                                ui.icon(icono,color='#f59e0b').classes('text-base shrink-0')
+                                with ui.column().classes('gap-0 min-w-0'):
+                                    ui.label(etiqueta).classes('text-[11px] text-slate-400 leading-none')
+                                    ui.label(estacion_guardada or 'Sin asignar').classes(
+                                        'text-xs font-medium truncate ' + ('text-white' if estacion_guardada else 'text-slate-500 italic')
+                                        )
+
+                            ui.button(
+                                icon='edit',
+                                on_click=lambda c=campo, et=etiqueta, est=estacion_guardada: abrir_editor_favorito(c,et,est)        
+                            ).props('dense flat round size=xs').classes('text-slate-400 hover:text-amber-400 shrink-0')
 
 def ejecutar_login():
     global usuario_actual
@@ -177,6 +242,54 @@ def cerrar_sesion():
     dialog_cuenta.close()
     ui.notify('Sesión cerrada.', type='info')
 
+#Diccionario que relaciona el nombre de la estación con su red (Línea 1, Línea 2, Línea 3)
+red_estacion={
+    row['nombre']: str(row['red'])
+    for _, row in df_nodos.iterrows()
+}
+estacion_elegida=None
+
+def abrir_dialogo_estacion(nombre_estacion):
+    global estacion_elegida
+    estacion_elegida = nombre_estacion
+    lbl_popup_nombre.set_text(estacion_elegida)
+    lbl_popup_res.set_text(f'Red: {red_estacion.get(estacion_elegida, "")}')
+    dialog_estacion.open()
+
+
+def hacer_click_en_estacion(estacion):
+    global estacion_elegida
+    lat_click=estacion.args['latlng']['lat']
+    lon_click=estacion.args['latlng']['lng']
+
+    #Buscamos la estación más cercana a las coordenadas del click
+    mejor_estacion=None
+    menor_distancia=float('inf')
+    for nombre, (lat, lon) in coordenadas.items():
+        distancia=(lat-lat_click)**2+(lon-lon_click)**2
+        if distancia<menor_distancia:
+            menor_distancia=distancia
+            mejor_estacion=nombre
+
+    #Umbral de distancia adaptado al zoom para que coincida con el tamaño del puntero
+    umbral = (0.0035 * (2**(12 - mapa.zoom)))**2
+    if mejor_estacion and menor_distancia <= umbral:
+        estacion_elegida=mejor_estacion
+        lbl_popup_nombre.set_text(estacion_elegida)
+        lbl_popup_res.set_text(f'Red: {red_estacion.get(estacion_elegida, "")}')
+        dialog_estacion.open()
+
+def fijar_origen():
+    if estacion_elegida:
+        select_origen.set_value(estacion_elegida)
+        ui.notify(f'Origen: {estacion_elegida}', type='info')
+    dialog_estacion.close()
+
+def fijar_destino():
+    if estacion_elegida:
+        select_destino.set_value(estacion_elegida)
+        ui.notify(f'Destino: {estacion_elegida}', type='info')
+    dialog_estacion.close()
 
 def limpiar_panel():
     global capas_ruta
@@ -233,17 +346,18 @@ def trazar_ruta_optima():
     drawer_ruta.show()
 
 ui.page_title('Metrorrey - Ruta Óptima')
+ui.query('.nicegui-content').classes('p-0')
 
 drawer_ruta = ui.right_drawer(value=False, fixed=True).classes(
-   'w-80 p-4 flex flex-col justify-between text-white').style('background-color: #0f172a;')
+   'w-80 p-4 flex flex-col justify-between text-white').style('background-color: #1e293b;')
 with drawer_ruta:
     contenedor_timeline = ui.column().classes('w-full flex-grow overflow-hidden gap-2')
     ui.button('Cerrar',on_click=drawer_ruta.hide).classes(
         'w-full mt-3 font-bold text-slate-200'
     ).style('background-color: #451a1a;')
 
-with ui.row().classes('w-full h-screen no-wrap p-4 gap-4 bg-slate-100'):
-    with ui.card().classes('w-96 h-full p-6 flex flex-col justify-between text-white').style('background-color: #1e293b;'):
+with ui.row().classes('w-full h-screen no-wrap p-0 gap-0 bg-slate-100'):
+    with ui.card().classes('w-96 h-full p-6 rounded-none flex flex-col justify-between text-white').style('background-color: #1e293b;'):
         with ui.column().classes('w-full gap-4'):
             ui.label('Metrorrey').classes('text-2xl font-bold text-white')
             ui.label('Buscador óptimo con A*').classes('text-sm text-slate-500')
@@ -261,9 +375,12 @@ with ui.row().classes('w-full h-screen no-wrap p-4 gap-4 bg-slate-100'):
             ui.label('● Línea 1 (Talleres - Exposición)').style('color: #facc15; font-weight: bold;')
             ui.label('● Línea 2 (Sendero - Zaragoza)').style('color: #4ade80; font-weight: bold;')
             ui.label('● Línea 3 (Zaragoza - Hosp. Metropolitano)').style('color: #f87171; font-weight: bold;')
+            ui.link('Página oficial de Metrorrey','https://metrodemonterrey.com/', new_tab=True).classes('text-sky-400 hover:underline mt-2 font-medium')
 
     #Panel con el mapa de Monterrey
     mapa = ui.leaflet(center=(25.7100, -100.3100), zoom=12).classes('flex-grow h-full rounded-xl shadow-md')
+    mapa.on('map-click', hacer_click_en_estacion)
+    ui.add_head_html('<style>.leaflet-interactive { cursor: pointer !important; }</style>')
 
     #Dibujamos las líneas del metro usando df_aristas y colores_lineas
     for _, arista in df_aristas.iterrows():
@@ -338,5 +455,34 @@ with ui.dialog() as dialog_cuenta:
         with ui.row().classes('w-full justify-between mt-1'):
             ui.button('Cerrar sesión', on_click=cerrar_sesion).props('flat').classes('text-red-400 text-xs')
             ui.button('Cerrar', on_click=dialog_cuenta.close).props('flat').classes('text-slate-300 text-xs')
+
+#Ventana emergente para mostrar información de la estación seleccionada en el mapa
+with ui.dialog() as dialog_estacion:
+    with ui.card().classes('w-80 p-5 gap-3 text-white').style('background-color: #1e293b;'):
+        with ui.row().classes('items-center gap-2'):
+            ui.icon('place', color='#f59e0b').classes('text-2xl')
+            with ui.column():
+                lbl_popup_nombre = ui.label('Estación').classes('text-lg font-bold text-white leading-tight')
+                lbl_popup_res = ui.label('Red: Línea X').classes('text-xs text-slate-400')
+
+        ui.separator().classes('bg-slate-600')
+
+        ui.button('Fijar como origen',icon ='trip_origin', on_click=fijar_origen).classes('w-full bg-blue-600 text-white font-bold')
+        ui.button('Fijar como destino', icon='flag', on_click=fijar_destino).classes('w-full bg-emerald-600 text-white font-bold')
+        ui.button('Cerrar', on_click=dialog_estacion.close).props('flat').classes('w-full text-slate-300 text-xs')
+
+
+#Ventana emergente para elegir o cambiar una parada favorita
+with ui.dialog() as dialog_favorito:
+    with ui.card().classes('w-80 p-5 gap-3 text-white').style('background-color: #1e293b;'):
+        lbl_fav_titulo = ui.label('Configurar parada').classes('text-base font-bold text-white')
+        select_fav_estacion = ui.select(
+            sorted(coordenadas.keys()),
+            label='Selecciona estación',
+            with_input=True,
+            clearable=True
+        ).props('outlined bg-color="white"').classes('w-full')
+        ui.button('Guardar', icon='save', on_click=guardar_favorito).classes('w-full bg-blue-600 text-white font-bold')
+        ui.button('Cancelar', on_click=dialog_favorito.close).props('flat').classes('w-full text-slate-300 text-xs')
 
 ui.run(port=8080)

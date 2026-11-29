@@ -1,4 +1,4 @@
-from sqlmodel import Field, Session, SQLModel, create_engine, select
+from sqlmodel import Field, Session, SQLModel, create_engine, select, text
 
 
 class User(SQLModel, table=True):
@@ -7,9 +7,21 @@ class User(SQLModel, table=True):
     email: str = Field(index=True, unique=True)
     password: str
     reduced_mobility: bool = False
+    fav_house : str | None = None
+    fav_work : str | None = None
+    fav_1 : str | None = None
+    fav_2 : str | None = None
 
 engine = create_engine("sqlite:///database.db")
 SQLModel.metadata.create_all(engine)
+
+with Session(engine) as session:
+    for col in ("fav_house", "fav_work", "fav_1", "fav_2" ):
+        try:
+            session.exec(text(f"ALTER TABLE user ADD COLUMN {col} VARCHAR"))
+            session.commit()
+        except Exception:
+            session.rollback()
 
 def register_user(name: str, email: str, password: str, reduced_mobility: bool) -> User | None:
     with Session(engine) as session:
@@ -50,3 +62,18 @@ def update_user(user_id: int, name: str, email: str, password: str, reduced_mobi
         session.commit()
         session.refresh(user)
         return user    
+
+def update_favorites(user_id: int, campo: str, estacion: str | None) -> User | None:
+    if campo not in {"fav_house", "fav_work", "fav_1", "fav_2"}:
+        raise ValueError("Campo de favorito no válido")
+
+    with Session(engine) as session:
+        user = session.get(User, user_id)
+        if not user:
+            raise ValueError(f"Usuario con ID {user_id} no encontrado")
+
+        setattr(user,campo,estacion)
+        session.add(user)
+        session.commit()
+        session.refresh(user)
+        return user
