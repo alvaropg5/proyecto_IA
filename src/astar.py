@@ -19,9 +19,9 @@ def get_heuristic(node1, node2)-> tuple[list[str], float]:
     return heuristic[node1][node2]
 
 def astar_algorithm(start, goal):
-    route = nx.astar_path(graph, start, goal, heuristic=get_heuristic, weight='time')
-    total_time = nx.astar_path_length(graph, start, goal, heuristic=get_heuristic, weight='time')
+    route = nx.astar_path(graph, start, goal, heuristic=get_heuristic, weight='weight')
+    total_time = nx.astar_path_length(graph, start, goal, heuristic=get_heuristic, weight='weight')
     # Adjustment of the actual time, taking into account that each station adds 0.5 minutes to the total time
-    real_time = total_time+  0.5 * len(route)  
+    real_time = total_time+  0.5 * (len(route) - 2)
 
     return route, real_time
