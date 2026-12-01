@@ -10,8 +10,8 @@ DATA_DIR = BASE_DIR / 'data'
 LOGO_DIR = BASE_DIR / 'assets' / 'logo_metrorrey.png'
 
 # Leemos los csv de nodos y aristas con su ruta exacta
-df_nodos = pd.read_csv(DATA_DIR / 'nodos_metrorrey.csv')
-df_aristas = pd.read_csv(DATA_DIR / 'aristas_metrorrey.csv')
+df_nodos = pd.read_csv(DATA_DIR / 'paradas.csv')
+df_aristas = pd.read_csv(DATA_DIR / 'aristas.csv')
 
 #Diccionario que relaciona los nombre de los nodos (estaciones) con sus coordenadas (latitud, longitud)
 coordenadas={
@@ -33,8 +33,9 @@ for _, row in df_aristas.iterrows():
 #Colores de las líneas del metro
 colores_lineas={
     'Línea 1': '#facc15',  # Amarillo
-    'Línea 2': '#16a34a',  # Verde
+    'Línea 2': "#1FB840",  # Verde oscuro
     'Línea 3': '#dc2626',  # Naranja
+    'Ecovía': "#9023b7",  # Morado
     }
 
 capas_ruta=[]
@@ -79,7 +80,7 @@ def actualizar_timeline_drawer(ruta, tiempo):
                         with ui.column().classes('pb-4 gap-0'):
                             ui.label(estacion).classes('text-sm font-bold text-amber-400 leading-tight')
                             if i==0:
-                                ui.label(f'Origen {linea_actual}').classes('text-xs text-slate-400')
+                                ui.label(f'Origen').classes('text-xs text-slate-400')
                             elif i==len(ruta)-1:
                                 ui.label(f'Destino').classes('text-xs text-slate-400')
                     linea_anterior = linea_actual
@@ -331,7 +332,7 @@ def trazar_ruta_optima():
     )
     capas_ruta.append(linea_azul)
 
-    for estacion in ruta:
+    for i, estacion in enumerate(ruta):
         lat, lon = coordenadas[estacion]
         es_transbordo = es_transbordo_dict.get(estacion, False)
         punto = mapa.generic_layer(
@@ -384,8 +385,9 @@ with ui.row().classes('w-full h-screen no-wrap p-0 gap-0 bg-slate-100'):
         #Leyenda inferior
         with ui.column().classes('gap-1 text-xs text-slate-600'):
             ui.label('● Línea 1 (Talleres - Exposición)').style('color: #facc15; font-weight: bold;')
-            ui.label('● Línea 2 (Sendero - Zaragoza)').style('color: #4ade80; font-weight: bold;')
+            ui.label('● Línea 2 (Sendero - Zaragoza)').style('color: #1FB840; font-weight: bold;')
             ui.label('● Línea 3 (Zaragoza - Hosp. Metropolitano)').style('color: #f87171; font-weight: bold;')
+            ui.label('● Ecovía (Lincoln - Valle Soleado)').style('color: #9023b7; font-weight: bold;')
             ui.link('Página oficial de Metrorrey','https://www.metrorrey.mx/', new_tab=True).classes('text-sky-400 hover:underline mt-2 font-medium')
 
     #Panel con el mapa de Monterrey
@@ -400,7 +402,7 @@ with ui.row().classes('w-full h-screen no-wrap p-0 gap-0 bg-slate-100'):
         color = colores_lineas.get(arista['linea'], '#64748b')
         mapa.generic_layer(
             name='polyline',
-            args=[[p1, p2], {'color': color, 'weight': 6, 'opacity': 0.85}]
+            args=[[p1, p2], {'color': color, 'weight': (4 if arista['linea'] == 'Ecovía' else 6), 'opacity': 0.85}]
         )
 
     #Dibujar las estaciones usando df_nodos 
