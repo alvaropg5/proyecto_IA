@@ -7,7 +7,7 @@ from database import login, register_user, update_user, update_favorites
 # Ruta automática hacia la carpeta 'data' (sube un nivel desde 'src' y entra en 'data')
 BASE_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = BASE_DIR / 'data'
-LOGO_DIR = BASE_DIR / 'assets' / 'logo_metrorrey.png'
+LOGO_DIR = BASE_DIR / 'assets' / 'logo_app.png'
 
 # Leemos los csv de nodos y aristas con su ruta exacta
 df_nodos = pd.read_csv(DATA_DIR / 'paradas.csv')
@@ -357,7 +357,7 @@ ui.page_title('Metrorrey - Ruta Óptima')
 ui.query('.nicegui-content').classes('p-0')
 
 drawer_ruta = ui.right_drawer(value=False, fixed=True).classes(
-   'w-80 p-4 flex flex-col justify-between text-white').style('background-color: #1e293b;')
+   'w-80 p-4 flex flex-col justify-between text-white').style('background-color: #1d2a3f;')
 with drawer_ruta:
     contenedor_timeline = ui.column().classes('w-full flex-grow overflow-hidden gap-2')
     ui.button('Cerrar',on_click=drawer_ruta.hide).classes(
@@ -365,7 +365,7 @@ with drawer_ruta:
     ).style('background-color: #451a1a;')
 
 with ui.row().classes('w-full h-screen no-wrap p-0 gap-0 bg-slate-100'):
-    with ui.card().classes('w-96 h-full p-6 rounded-none flex flex-col no-wrap justify-between overflow-y-auto gap-4 text-white').style('background-color: #1e293b;'):
+    with ui.card().classes('w-96 h-full p-6 rounded-none flex flex-col no-wrap justify-between overflow-y-auto gap-4 text-white').style('background-color: #1d2a3f;'):
         with ui.column().classes('w-full gap-4'):
             ui.image(LOGO_DIR).classes('w-full mb-2 rounded-lg')
 
@@ -426,7 +426,7 @@ with ui.row().classes('w-full h-screen no-wrap p-0 gap-0 bg-slate-100'):
 #Dialogo emergente para iniciar sesion, registarse(Aparece al iniciar la pagina)
 
 with ui.dialog(value=True).props('persistent') as dialog_login:
-    with ui.card().classes('w-96 p-6 gap-3 text-white').style('background-color: #1e293b;'):
+    with ui.card().classes('w-96 p-6 gap-3 text-white').style('background-color: #1d2a3f;'):
         with ui.tabs().classes('w-full text-slate-300') as tabs:
             tab_login = ui.tab('Iniciar sesión')
             tab_registro = ui.tab('Registrarse')
@@ -454,7 +454,7 @@ with ui.dialog(value=True).props('persistent') as dialog_login:
 
 # Dialogo emergente para mostrar y editar los datos de la cuenta del usuario
 with ui.dialog() as dialog_cuenta:
-    with ui.card().classes('w-96 p-6 gap-3 text-white').style('background-color: #1e293b;'):
+    with ui.card().classes('w-96 p-6 gap-3 text-white').style('background-color: #1d2a3f;'):
         ui.label('Mi Cuenta').classes('text-2xl font-bold text-white')
         ui.label('Consulta o edita tus datos').classes('text-xs text-slate-400 -mt-2')
 
@@ -471,7 +471,7 @@ with ui.dialog() as dialog_cuenta:
 
 #Ventana emergente para mostrar información de la estación seleccionada en el mapa
 with ui.dialog() as dialog_estacion:
-    with ui.card().classes('w-80 p-5 gap-3 text-white').style('background-color: #1e293b;'):
+    with ui.card().classes('w-80 p-5 gap-3 text-white').style('background-color: #1d2a3f;'):
         with ui.row().classes('items-center gap-2'):
             ui.icon('place', color='#f59e0b').classes('text-2xl')
             with ui.column():
@@ -487,7 +487,7 @@ with ui.dialog() as dialog_estacion:
 
 #Ventana emergente para elegir o cambiar una parada favorita
 with ui.dialog() as dialog_favorito:
-    with ui.card().classes('w-80 p-5 gap-3 text-white').style('background-color: #1e293b;'):
+    with ui.card().classes('w-80 p-5 gap-3 text-white').style('background-color: #1d2a3f;'):
         lbl_fav_titulo = ui.label('Configurar parada').classes('text-base font-bold text-white')
         select_fav_estacion = ui.select(
             sorted(coordenadas.keys()),
