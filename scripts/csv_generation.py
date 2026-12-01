@@ -1,15 +1,15 @@
 import json, csv
 
 def generar_csv():
-    with open('paradas_sin_transbordos.json', 'r', encoding='utf-8') as file:
+    with open('data/stops_no_transfers.json', 'r', encoding='utf-8') as file:
         paradas_data = json.load(file)
 
-    with open('grafo_tiempos_sin_transbordos.json', 'r', encoding='utf-8') as file:
+    with open('data/time_graph_no_transfers.json', 'r', encoding='utf-8') as file:
         grafo = json.load(file)
 
     #Generar csv de nodos y se guarda el id de cada nodo en un diccionario para usarlo al generar el csv de aristas
     nombre_a_id = {}
-    with open('data/paradas.csv', 'w', newline='', encoding='utf-8') as file:
+    with open('data/stops.csv', 'w', newline='', encoding='utf-8') as file:
         writer = csv.writer(file)
         writer.writerow(['id','nombre', 'lat', 'lon', 'red'])
         for id_estacion, nodo in enumerate(paradas_data['elements']):
@@ -27,7 +27,7 @@ def generar_csv():
 
 
     aristas_vistas = set()
-    with open('data/aristas.csv', 'w', newline='', encoding='utf-8') as file:
+    with open('data/edges.csv', 'w', newline='', encoding='utf-8') as file:
         writer = csv.writer(file)
         writer.writerow(['origen','destino','origen_nombre','destino_nombre','linea','tiempo_minutos'])
 
