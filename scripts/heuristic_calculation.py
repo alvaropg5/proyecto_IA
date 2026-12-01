@@ -19,7 +19,7 @@ def calculo_tiempo(lat1:int, long1:int, lat2:int, long2:int, network_a:str, netw
     return tiempo
 
 def generar_json():
-    with open('paradas.json', 'r', encoding='utf-8') as file:
+    with open('data/stops.json', 'r', encoding='utf-8') as file:
         data = json.load(file)
     nodos = data['elements']
     matriz_heuristica = {}
@@ -41,7 +41,7 @@ def generar_json():
                 tiempo = calculo_tiempo(lat_a, long_a, lat_b, long_b, nodo_a['tags']['network'], nodo_b['tags']['network'])
 
                 matriz_heuristica[id_a][id_b] = tiempo
-    with open('heuristica.json', 'w', encoding='utf-8') as file:
+    with open('data/heuristics.json', 'w', encoding='utf-8') as file:
         json.dump(matriz_heuristica, file, indent=2, ensure_ascii=False)
 
 

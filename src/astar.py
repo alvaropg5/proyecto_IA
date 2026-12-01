@@ -4,10 +4,10 @@ import re
 
 
  #Se crea el grafo a partir de los datos de los archivos JSON
-with open("grafo_tiempos.json", "r", encoding="utf-8") as file:
+with open("data/time_graph.json", "r", encoding="utf-8") as file:
     time_graph = json.load(file)
 
-with open("heuristica.json", "r", encoding="utf-8") as file:
+with open("data/heuristics.json", "r", encoding="utf-8") as file:
     heuristic = json.load(file)
 
 graph = nx.Graph()

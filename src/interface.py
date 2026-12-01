@@ -10,8 +10,8 @@ DATA_DIR = BASE_DIR / 'data'
 LOGO_DIR = BASE_DIR / 'assets' / 'logo_app.png'
 
 # Leemos los csv de nodos y aristas con su ruta exacta
-df_nodos = pd.read_csv(DATA_DIR / 'paradas.csv')
-df_aristas = pd.read_csv(DATA_DIR / 'aristas.csv')
+df_nodos = pd.read_csv(DATA_DIR / 'stops.csv')
+df_aristas = pd.read_csv(DATA_DIR / 'edges.csv')
 
 #Diccionario que relaciona los nombre de los nodos (estaciones) con sus coordenadas (latitud, longitud)
 coordenadas={
