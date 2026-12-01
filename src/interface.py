@@ -188,14 +188,13 @@ def ejecutar_registro():
     nombre = (in_reg_name.value or '').strip()
     email = (in_reg_email.value or '').strip()
     password = (in_reg_password.value or '').strip()
-    mobility = in_reg_mobility.value
 
     if not nombre or not email or not password:
         ui.notify('Por favor, complete todos los campos.', type='warning')
         return
 
     try:
-        user = register_user(nombre, email, password, mobility)
+        user = register_user(nombre, email, password)
         usuario_actual = user
         panel_usuario.refresh()
         ui.notify(f'Usuario {user.name} registrado exitosamente!', type='positive')
@@ -213,7 +212,6 @@ def abrir_cuenta():
     edit_name.set_value(usuario_actual.name)
     edit_email.set_value(usuario_actual.email)
     edit_password.set_value(usuario_actual.password)
-    edit_mobility.set_value(usuario_actual.reduced_mobility)
     dialog_cuenta.open()
 
 def guardar_cambio_cuenta():
@@ -221,14 +219,13 @@ def guardar_cambio_cuenta():
     nombre = (edit_name.value or '').strip()
     email = (edit_email.value or '').strip()
     password = (edit_password.value or '').strip()
-    mobility = edit_mobility.value
 
     if not nombre or not email or not password:
         ui.notify('Por favor, complete todos los campos.', type='warning')
         return
 
     try:
-        actualizado = update_user(usuario_actual.id, nombre, email, password, mobility)
+        actualizado = update_user(usuario_actual.id, nombre, email, password)
         if actualizado:
             usuario_actual = actualizado
             panel_usuario.refresh()
@@ -445,7 +442,6 @@ with ui.dialog(value=True).props('persistent') as dialog_login:
                 in_reg_email = ui.input('Correo electrónico').props('outlined bg-color="white"').classes('w-full')
                 in_reg_password = ui.input('Contraseña', password=True, password_toggle_button=True) \
                     .props('outlined bg-color="white"').classes('w-full')
-                in_reg_mobility = ui.checkbox('Movilidad reducida').classes('text-slate-200')
                 ui.button('Crear cuenta', on_click=ejecutar_registro).classes('w-full bg-emerald-600 text-white font-bold')
 
         ui.separator().classes('bg-slate-600')
@@ -462,7 +458,6 @@ with ui.dialog() as dialog_cuenta:
         edit_email = ui.input('Correo electrónico').props('outlined bg-color="white"').classes('w-full')
         edit_password = ui.input('Contraseña', password=True, password_toggle_button=True) \
             .props('outlined bg-color="white"').classes('w-full')
-        edit_mobility = ui.checkbox('Movilidad reducida').classes('text-slate-200')
 
         ui.button('Guardar cambios', on_click=guardar_cambio_cuenta).classes('w-full bg-blue-600 text-white font-bold')
         with ui.row().classes('w-full justify-between mt-1'):

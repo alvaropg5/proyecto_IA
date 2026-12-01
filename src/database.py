@@ -6,7 +6,6 @@ class User(SQLModel, table=True):
     name: str = Field(index=True)
     email: str = Field(index=True, unique=True)
     password: str
-    reduced_mobility: bool = False
     fav_house : str | None = None
     fav_work : str | None = None
     fav_1 : str | None = None
@@ -23,14 +22,14 @@ with Session(engine) as session:
         except Exception:
             session.rollback()
 
-def register_user(name: str, email: str, password: str, reduced_mobility: bool) -> User | None:
+def register_user(name: str, email: str, password: str) -> User | None:
     with Session(engine) as session:
         existente = session.exec(select(User).where(User.email == email)).first()
         if existente:
             raise ValueError(f"El correo {email} ya está registrado.")
             return None
 
-        new_user = User(name=name, email=email, password=password, reduced_mobility=reduced_mobility)      
+        new_user = User(name=name, email=email, password=password)      
         session.add(new_user)
         session.commit()
         session.refresh(new_user)
@@ -42,7 +41,7 @@ def login(email: str, password: str) -> User | None:
         user = session.exec(statement).first()
         return user
 
-def update_user(user_id: int, name: str, email: str, password: str, reduced_mobility: bool) -> User | None:
+def update_user(user_id: int, name: str, email: str, password: str) -> User | None:
     with Session(engine) as session:
         user = session.get(User, user_id)
         if not user:
@@ -56,7 +55,6 @@ def update_user(user_id: int, name: str, email: str, password: str, reduced_mobi
         user.name = name
         user.email = email
         user.password = password
-        user.reduced_mobility = reduced_mobility
 
         session.add(user)
         session.commit()
