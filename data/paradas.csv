@@ -4,7 +4,7 @@ id,nombre,lat,lon,red
 2,Edison,25.6869288,-100.3334516,Línea 1
 3,Hospital,25.6919305,-100.3440963,Línea 1
 4,Simón Bolívar,25.6987491,-100.3431812,Línea 1
-5,Mitras,25.7058311,-100.3423898,Línea 1
+5,Mitras,25.7058311,-100.3423898,Línea 1/Ecovía
 6,Alfonso Reyes,25.7157763,-100.3424743,Línea 1
 7,Penitenciaría,25.7232808,-100.3425338,Línea 1
 8,Aztlán,25.7320912,-100.3472248,Línea 1
@@ -24,16 +24,32 @@ id,nombre,lat,lon,red
 22,Sendero,25.7688063,-100.2928666,Línea 2
 23,General Anaya,25.6966407,-100.3168677,Línea 2
 24,San Nicolás,25.7526724,-100.2980396,Línea 2
-25,Regina,25.7080838,-100.3140539,Línea 2
+25,Regina,25.7080838,-100.3140539,Línea 2/Ecovía
 26,Santiago Tapia,25.7593652,-100.2956475,Línea 2
 27,Universidad,25.7243785,-100.3082101,Línea 2
 28,Talleres,25.7592225,-100.3684444,Línea 1
-29,Los Ángeles,25.7071884,-100.2830408,Linea 3
-30,Colonia Obrera,25.6783525,-100.2976026,linea 3
+29,Los Ángeles,25.7071884,-100.2830408,Línea 3
+30,Colonia Obrera,25.6783525,-100.2976026,Línea 3
 31,Félix U. Gomez,25.6839908,-100.2968587,Líneas 1/3
-32,Metalúrgicos,25.6899605,-100.2959802,Linea 3
-33,Colonia Moderna,25.7003325,-100.2927707,Linea 3
-34,Hospital Metropolitano,25.7139752,-100.2732251,Linea 3
-35,Ruiz Cortines,25.7032854,-100.2885553,Línea 3
-36,Santa Lucía,25.671504,-100.2985066,Linea 3
+32,Metalúrgicos,25.6899605,-100.2959802,Línea 3
+33,Colonia Moderna,25.7003325,-100.2927707,Línea 3
+34,Hospital Metropolitano,25.7139752,-100.2732251,Línea 3
+35,Ruíz Cortines,25.7032854,-100.2885553,Línea 3/Ecovía
+36,Santa Lucía,25.671504,-100.2985066,Línea 3
 37,Cuauhtémoc,25.6861333,-100.3169039,Líneas 1/2
+38,Terminal Lincoln,25.7693916,-100.4213728,Ecovía
+39,Cumbres,25.759697,-100.4024659,Ecovía
+40,Plutarco Elías Calles,25.7522788,-100.3922678,Ecovía
+41,Panteón Municipal,25.742564,-100.3813871,Ecovía
+42,Valle Verde,25.7334262,-100.3732093,Ecovía
+43,Santa Cecilia,25.7261138,-100.3666527,Ecovía
+44,Rangel Frías,25.7192058,-100.3573554,Ecovía
+45,Laredo,25.7122739,-100.3467507,Ecovía
+46,20 de Noviembre,25.7045538,-100.3327315,Ecovía
+47,Churubusco,25.7034582,-100.2694073,Ecovía
+48,Las Américas,25.7030631,-100.2476524,Ecovía
+49,Tauro,25.7027557,-100.2302035,Ecovía
+50,Calle Nueva,25.7030125,-100.2174068,Ecovía
+51,Aceros,25.7073744,-100.2006009,Ecovía
+52,San Miguel,25.7090169,-100.1881334,Ecovía
+53,Terminal Valle Soleado,25.7035778,-100.1583428,Ecovía

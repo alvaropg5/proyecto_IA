@@ -1,17 +1,21 @@
 import math
 import json
-
-
-def calculo_tiempo(lat1:int, long1:int, lat2:int, long2:int)->int: 
+ 
+def calculo_tiempo(lat1:int, long1:int, lat2:int, long2:int, network_a:str, network_b:str)->int: 
     radio_tierra = 6371  # Radio de la Tierra en kilómetros
-    vMax = 80  # Velocidad máxima en km/h
-    phi1, phi2 = math.radians(lat1), math.radians(lat2)
+
+    vMax_usada = None
+    if network_a.startswith("Ecovía") and network_b.startswith("Ecovía"):
+        vMax_usada = 50  # km/h para Ecovía
+    else:
+        vMax_usada = 80  # km/h para Metro  
+    phi1, phi2 = math.radians(lat1), math.radians(lat2) 
     delta_phi = math.radians(lat2 - lat1)
     delta_lambda = math.radians(long2 - long1)
     a = math.sin(delta_phi / 2)**2 + math.cos(phi1) * math.cos(phi2) * math.sin(delta_lambda / 2)**2
     c = 2 * math.atan2(math.sqrt(a), math.sqrt(1 - a))
     distancia = radio_tierra * c
-    tiempo = round((distancia / vMax)*60, 2)  # Convertir a minutos
+    tiempo = round((distancia / vMax_usada)*60, 2)  # Convertir a minutos
     return tiempo
 
 def generar_json():
@@ -34,7 +38,7 @@ def generar_json():
             if id_a == id_b:
                 matriz_heuristica[id_a][id_b] = 0
             if id_a != id_b:
-                tiempo = calculo_tiempo(lat_a, long_a, lat_b, long_b)
+                tiempo = calculo_tiempo(lat_a, long_a, lat_b, long_b, nodo_a['tags']['network'], nodo_b['tags']['network'])
 
                 matriz_heuristica[id_a][id_b] = tiempo
     with open('heuristica.json', 'w', encoding='utf-8') as file:
