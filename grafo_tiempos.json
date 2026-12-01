@@ -63,6 +63,10 @@
     "Simón Bolívar": {
       "tiempo": 1,
       "linea": "Línea 1"
+    },
+    "Ecovía Mitras": {
+      "tiempo": 5,
+      "linea": "Transbordo"
     }
   },
   "Simón Bolívar": {
@@ -100,12 +104,12 @@
       "tiempo": 2,
       "linea": "Línea 1"
     },
-    "Cuauhtémoc": {
+    "Cuauhtémoc L1": {
       "tiempo": 2,
       "linea": "Línea 1"
     }
   },
-  "Cuauhtémoc": {
+  "Cuauhtémoc L1": {
     "Central": {
       "tiempo": 2,
       "linea": "Línea 1"
@@ -114,26 +118,22 @@
       "tiempo": 2,
       "linea": "Línea 1"
     },
-    "General Anaya": {
-      "tiempo": 2,
-      "linea": "Línea 2"
-    },
-    "Alameda": {
-      "tiempo": 2,
-      "linea": "Línea 2"
+    "Cuauhtémoc L2": {
+      "tiempo": 5,
+      "linea": "Transbordo"
     }
   },
   "Del Golfo": {
-    "Cuauhtémoc": {
+    "Cuauhtémoc L1": {
       "tiempo": 2,
       "linea": "Línea 1"
     },
-    "Félix U. Gomez": {
+    "Félix U. Gomez L1": {
       "tiempo": 2,
       "linea": "Línea 1"
     }
   },
-  "Félix U. Gomez": {
+  "Félix U. Gomez L1": {
     "Del Golfo": {
       "tiempo": 2,
       "linea": "Línea 1"
@@ -142,17 +142,13 @@
       "tiempo": 1,
       "linea": "Línea 1"
     },
-    "Colonia Obrera": {
-      "tiempo": 2,
-      "linea": "Línea 3"
-    },
-    "Metalúrgicos": {
-      "tiempo": 1,
-      "linea": "Línea 3"
+    "Félix U. Gomez L3": {
+      "tiempo": 5,
+      "linea": "Transbordo"
     }
   },
   "Arena Monterrey": {
-    "Félix U. Gomez": {
+    "Félix U. Gomez L1": {
       "tiempo": 1,
       "linea": "Línea 1"
     },
@@ -261,6 +257,10 @@
     "General Anaya": {
       "tiempo": 2,
       "linea": "Línea 2"
+    },
+    "Ecovía Regina": {
+      "tiempo": 5,
+      "linea": "Transbordo"
     }
   },
   "General Anaya": {
@@ -268,13 +268,27 @@
       "tiempo": 2,
       "linea": "Línea 2"
     },
-    "Cuauhtémoc": {
+    "Cuauhtémoc L2": {
       "tiempo": 2,
       "linea": "Línea 2"
     }
   },
+  "Cuauhtémoc L2": {
+    "General Anaya": {
+      "tiempo": 2,
+      "linea": "Línea 2"
+    },
+    "Alameda": {
+      "tiempo": 2,
+      "linea": "Línea 2"
+    },
+    "Cuauhtémoc L1": {
+      "tiempo": 5,
+      "linea": "Transbordo"
+    }
+  },
   "Alameda": {
-    "Cuauhtémoc": {
+    "Cuauhtémoc L2": {
       "tiempo": 2,
       "linea": "Línea 2"
     },
@@ -298,23 +312,33 @@
       "tiempo": 1,
       "linea": "Línea 2"
     },
-    "General I. Zaragoza": {
+    "General I. Zaragoza L2": {
       "tiempo": 1,
       "linea": "Línea 2"
     }
   },
-  "General I. Zaragoza": {
+  "General I. Zaragoza L2": {
     "Padre Mier": {
       "tiempo": 1,
       "linea": "Línea 2"
     },
+    "General I. Zaragoza L3": {
+      "tiempo": 5,
+      "linea": "Transbordo"
+    }
+  },
+  "General I. Zaragoza L3": {
     "Santa Lucía": {
       "tiempo": 2,
       "linea": "Línea 3"
+    },
+    "General I. Zaragoza L2": {
+      "tiempo": 5,
+      "linea": "Transbordo"
     }
   },
   "Santa Lucía": {
-    "General I. Zaragoza": {
+    "General I. Zaragoza L3": {
       "tiempo": 2,
       "linea": "Línea 3"
     },
@@ -328,13 +352,27 @@
       "tiempo": 1,
       "linea": "Línea 3"
     },
-    "Félix U. Gomez": {
+    "Félix U. Gomez L3": {
       "tiempo": 2,
       "linea": "Línea 3"
     }
   },
+  "Félix U. Gomez L3": {
+    "Colonia Obrera": {
+      "tiempo": 2,
+      "linea": "Línea 3"
+    },
+    "Metalúrgicos": {
+      "tiempo": 1,
+      "linea": "Línea 3"
+    },
+    "Félix U. Gomez L1": {
+      "tiempo": 5,
+      "linea": "Transbordo"
+    }
+  },
   "Metalúrgicos": {
-    "Félix U. Gomez": {
+    "Félix U. Gomez L3": {
       "tiempo": 1,
       "linea": "Línea 3"
     },
@@ -348,12 +386,12 @@
       "tiempo": 2,
       "linea": "Línea 3"
     },
-    "Ruiz Cortines": {
+    "Ruíz Cortines": {
       "tiempo": 2,
       "linea": "Línea 3"
     }
   },
-  "Ruiz Cortines": {
+  "Ruíz Cortines": {
     "Colonia Moderna": {
       "tiempo": 2,
       "linea": "Línea 3"
@@ -361,10 +399,14 @@
     "Los Ángeles": {
       "tiempo": 2,
       "linea": "Línea 3"
+    },
+    "Ecovía Ruíz Cortines": {
+      "tiempo": 5,
+      "linea": "Transbordo"
     }
   },
   "Los Ángeles": {
-    "Ruiz Cortines": {
+    "Ruíz Cortines": {
       "tiempo": 2,
       "linea": "Línea 3"
     },
@@ -377,6 +419,200 @@
     "Los Ángeles": {
       "tiempo": 2,
       "linea": "Línea 3"
+    }
+  },
+  "Ecovía Mitras": {
+    "Mitras": {
+      "tiempo": 5,
+      "linea": "Transbordo"
+    },
+    "Laredo": {
+      "tiempo": 2,
+      "linea": "Ecovía"
+    },
+    "20 de Noviembre": {
+      "tiempo": 4,
+      "linea": "Ecovía"
+    }
+  },
+  "Ecovía Regina": {
+    "Regina": {
+      "tiempo": 5,
+      "linea": "Transbordo"
+    },
+    "20 de Noviembre": {
+      "tiempo": 4,
+      "linea": "Ecovía"
+    },
+    "Ecovía Ruíz Cortines": {
+      "tiempo": 8,
+      "linea": "Ecovía"
+    }
+  },
+  "Ecovía Ruíz Cortines": {
+    "Ruíz Cortines": {
+      "tiempo": 5,
+      "linea": "Transbordo"
+    },
+    "Ecovía Regina": {
+      "tiempo": 8,
+      "linea": "Ecovía"
+    },
+    "Churubusco": {
+      "tiempo": 4,
+      "linea": "Ecovía"
+    }
+  },
+  "Terminal Lincoln": {
+    "Cumbres": {
+      "tiempo": 5,
+      "linea": "Ecovía"
+    }
+  },
+  "Cumbres": {
+    "Terminal Lincoln": {
+      "tiempo": 5,
+      "linea": "Ecovía"
+    },
+    "Plutarco Elías Calles": {
+      "tiempo": 3,
+      "linea": "Ecovía"
+    }
+  },
+  "Plutarco Elías Calles": {
+    "Cumbres": {
+      "tiempo": 3,
+      "linea": "Ecovía"
+    },
+    "Panteón Municipal": {
+      "tiempo": 3,
+      "linea": "Ecovía"
+    }
+  },
+  "Panteón Municipal": {
+    "Plutarco Elías Calles": {
+      "tiempo": 3,
+      "linea": "Ecovía"
+    },
+    "Valle Verde": {
+      "tiempo": 2,
+      "linea": "Ecovía"
+    }
+  },
+  "Valle Verde": {
+    "Panteón Municipal": {
+      "tiempo": 2,
+      "linea": "Ecovía"
+    },
+    "Santa Cecilia": {
+      "tiempo": 2,
+      "linea": "Ecovía"
+    }
+  },
+  "Santa Cecilia": {
+    "Valle Verde": {
+      "tiempo": 2,
+      "linea": "Ecovía"
+    },
+    "Rangel Frías": {
+      "tiempo": 3,
+      "linea": "Ecovía"
+    }
+  },
+  "Rangel Frías": {
+    "Santa Cecilia": {
+      "tiempo": 3,
+      "linea": "Ecovía"
+    },
+    "Laredo": {
+      "tiempo": 3,
+      "linea": "Ecovía"
+    }
+  },
+  "Laredo": {
+    "Rangel Frías": {
+      "tiempo": 3,
+      "linea": "Ecovía"
+    },
+    "Ecovía Mitras": {
+      "tiempo": 2,
+      "linea": "Ecovía"
+    }
+  },
+  "20 de Noviembre": {
+    "Ecovía Mitras": {
+      "tiempo": 4,
+      "linea": "Ecovía"
+    },
+    "Ecovía Regina": {
+      "tiempo": 4,
+      "linea": "Ecovía"
+    }
+  },
+  "Churubusco": {
+    "Ecovía Ruíz Cortines": {
+      "tiempo": 4,
+      "linea": "Ecovía"
+    },
+    "Las Américas": {
+      "tiempo": 4,
+      "linea": "Ecovía"
+    }
+  },
+  "Las Américas": {
+    "Churubusco": {
+      "tiempo": 4,
+      "linea": "Ecovía"
+    },
+    "Tauro": {
+      "tiempo": 4,
+      "linea": "Ecovía"
+    }
+  },
+  "Tauro": {
+    "Las Américas": {
+      "tiempo": 4,
+      "linea": "Ecovía"
+    },
+    "Calle Nueva": {
+      "tiempo": 2,
+      "linea": "Ecovía"
+    }
+  },
+  "Calle Nueva": {
+    "Tauro": {
+      "tiempo": 2,
+      "linea": "Ecovía"
+    },
+    "Aceros": {
+      "tiempo": 4,
+      "linea": "Ecovía"
+    }
+  },
+  "Aceros": {
+    "Calle Nueva": {
+      "tiempo": 4,
+      "linea": "Ecovía"
+    },
+    "San Miguel": {
+      "tiempo": 2,
+      "linea": "Ecovía"
+    }
+  },
+  "San Miguel": {
+    "Aceros": {
+      "tiempo": 2,
+      "linea": "Ecovía"
+    },
+    "Terminal Valle Soleado": {
+      "tiempo": 6,
+      "linea": "Ecovía"
+    }
+  },
+  "Terminal Valle Soleado": {
+    "San Miguel": {
+      "tiempo": 6,
+      "linea": "Ecovía"
     }
   }
 }
