@@ -1,4 +1,4 @@
-id,nombre,lat,lon,red
+id,name,lat,lon,network
 0,Del Golfo,25.6850601,-100.3065706,Línea 1
 1,Central,25.6869903,-100.3242354,Línea 1
 2,Edison,25.6869288,-100.3334516,Línea 1

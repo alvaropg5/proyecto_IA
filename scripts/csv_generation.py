@@ -1,53 +1,65 @@
-import json, csv
+import csv
+import json
+from pathlib import Path
 
-def generar_csv():
-    with open('data/stops_no_transfers.json', 'r', encoding='utf-8') as file:
-        paradas_data = json.load(file)
 
-    with open('data/time_graph_no_transfers.json', 'r', encoding='utf-8') as file:
-        grafo = json.load(file)
+BASE_DIR = Path(__file__).resolve().parent.parent
+DATA_DIR = BASE_DIR / "data"
 
-    #Generar csv de nodos y se guarda el id de cada nodo en un diccionario para usarlo al generar el csv de aristas
-    nombre_a_id = {}
-    with open('data/stops.csv', 'w', newline='', encoding='utf-8') as file:
+
+def generate_csv() -> None:
+    with open(DATA_DIR / "stops_no_transfers.json", "r", encoding="utf-8") as file:
+        stops_data = json.load(file)
+
+    with open(DATA_DIR / "time_graph_no_transfers.json", "r", encoding="utf-8") as file:
+        graph = json.load(file)
+
+    # Generate nodes CSV and map each station name to its ID for the edges CSV
+    name_to_id = {}
+    with open(DATA_DIR / "stops.csv", "w", newline="", encoding="utf-8") as file:
         writer = csv.writer(file)
-        writer.writerow(['id','nombre', 'lat', 'lon', 'red'])
-        for id_estacion, nodo in enumerate(paradas_data['elements']):
-            nombre = nodo['tags']['name']
-            nombre_a_id[nombre] = id_estacion
+        writer.writerow(["id", "name", "lat", "lon", "network"])
+        for station_id, node in enumerate(stops_data["elements"]):
+            name = node["tags"]["name"]
+            name_to_id[name] = station_id
             writer.writerow([
-                id_estacion,
-                nombre,
-                nodo['lat'],
-                nodo['lon'],
-                nodo['tags']['network']
+                station_id,
+                name,
+                node["lat"],
+                node["lon"],
+                node["tags"]["network"],
             ])
 
-    #Generación csv aristas:
-
-
-    aristas_vistas = set()
-    with open('data/edges.csv', 'w', newline='', encoding='utf-8') as file:
+    # Generate edges CSV
+    seen_edges = set()
+    with open(DATA_DIR / "edges.csv", "w", newline="", encoding="utf-8") as file:
         writer = csv.writer(file)
-        writer.writerow(['origen','destino','origen_nombre','destino_nombre','linea','tiempo_minutos'])
+        writer.writerow([
+            "origin",
+            "destination",
+            "origin_name",
+            "destination_name",
+            "line",
+            "time_minutes",
+        ])
 
-        for origen, vecinos in grafo.items():
-            for destino, info in vecinos.items():
-                # Evita duplicar la misma arista en sentido inverso (A->B y B->A)
-                par = tuple(sorted((origen, destino)))
-                if par in aristas_vistas:
+        for origin, neighbors in graph.items():
+            for destination, info in neighbors.items():
+                # Avoid duplicating the same edge in reverse direction (A->B and B->A)
+                edge_pair = tuple(sorted((origin, destination)))
+                if edge_pair in seen_edges:
                     continue
-                aristas_vistas.add(par)
+                seen_edges.add(edge_pair)
 
                 writer.writerow([
-                    nombre_a_id[origen],
-                    nombre_a_id[destino],
-                    origen,
-                    destino,
+                    name_to_id[origin],
+                    name_to_id[destination],
+                    origin,
+                    destination,
                     info["linea"],
                     info["tiempo"],
                 ])
 
 
-
-generar_csv()
+if __name__ == "__main__":
+    generate_csv()

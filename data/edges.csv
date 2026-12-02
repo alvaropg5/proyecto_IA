@@ -1,4 +1,4 @@
-origen,destino,origen_nombre,destino_nombre,linea,tiempo_minutos
+origin,destination,origin_name,destination_name,line,time_minutes
 28,10,Talleres,San Bernabé,Línea 1,3
 10,9,San Bernabé,Unidad Modelo,Línea 1,2
 9,8,Unidad Modelo,Aztlán,Línea 1,2
