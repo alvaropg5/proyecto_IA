@@ -14,7 +14,7 @@ def generate_csv() -> None:
     with open(DATA_DIR / "time_graph_no_transfers.json", "r", encoding="utf-8") as file:
         graph = json.load(file)
 
-    # Generate nodes CSV and map each station name to its ID for the edges CSV
+    # Generar el CSV de nodos y mapear cada nombre de estación a su ID para el CSV de aristas
     name_to_id = {}
     with open(DATA_DIR / "stops.csv", "w", newline="", encoding="utf-8") as file:
         writer = csv.writer(file)
@@ -30,7 +30,7 @@ def generate_csv() -> None:
                 node["tags"]["network"],
             ])
 
-    # Generate edges CSV
+    # Generar el CSV de aristas
     seen_edges = set()
     with open(DATA_DIR / "edges.csv", "w", newline="", encoding="utf-8") as file:
         writer = csv.writer(file)
@@ -45,7 +45,7 @@ def generate_csv() -> None:
 
         for origin, neighbors in graph.items():
             for destination, info in neighbors.items():
-                # Avoid duplicating the same edge in reverse direction (A->B and B->A)
+                # Evitar duplicar la misma arista en sentido inverso (A->B y B->A)
                 edge_pair = tuple(sorted((origin, destination)))
                 if edge_pair in seen_edges:
                     continue

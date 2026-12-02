@@ -8,13 +8,13 @@ DATA_DIR = BASE_DIR / "data"
 
 
 def calculate_time(lat1: float, lon1: float, lat2: float, lon2: float, network_a: str, network_b: str) -> float:
-    earth_radius = 6371  # Earth's radius in kilometers
+    earth_radius = 6371  # Radio de la Tierra en kilómetros
 
-    max_speed = 80  # Default max speed in km/h for Metro
+    max_speed = 80  # Velocidad máxima por defecto en km/h para el Metro
     if network_a.startswith("Ecovía") and network_b.startswith("Ecovía"):
-        max_speed = 50  # Max speed in km/h for Ecovía
+        max_speed = 50  # Velocidad máxima en km/h para la Ecovía
 
-    # Calculate distance using the Haversine formula
+    # Calcular la distancia usando la fórmula de Haversine
     phi1, phi2 = math.radians(lat1), math.radians(lat2)
     delta_phi = math.radians(lat2 - lat1)
     delta_lambda = math.radians(lon2 - lon1)
@@ -25,7 +25,7 @@ def calculate_time(lat1: float, lon1: float, lat2: float, lon2: float, network_a
     c = 2 * math.atan2(math.sqrt(a), math.sqrt(1 - a))
     distance = earth_radius * c
 
-    travel_time = round((distance / max_speed) * 60, 2)  # Convert to minutes
+    travel_time = round((distance / max_speed) * 60, 2)  # Convertir a minutos
     return travel_time
 
 
@@ -40,7 +40,7 @@ def generate_heuristics_json() -> None:
         id_a = node_a["tags"]["name"]
         lat_a = node_a["lat"]
         lon_a = node_a["lon"]
-        # Each station stores a dictionary with the heuristic to every other station
+        # Cada estación guarda un diccionario con la heurística hacia todas las demás estaciones
         heuristic_matrix[id_a] = {}
 
         for node_b in nodes:
@@ -61,7 +61,7 @@ def generate_heuristics_json() -> None:
                 )
                 heuristic_matrix[id_a][id_b] = travel_time
 
-    # Save the heuristic matrix to a JSON file
+    # Guardar la matriz de heurísticas en un archivo JSON
     with open(DATA_DIR / "heuristics.json", "w", encoding="utf-8") as file:
         json.dump(heuristic_matrix, file, indent=2, ensure_ascii=False)
 

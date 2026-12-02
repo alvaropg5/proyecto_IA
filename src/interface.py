@@ -6,16 +6,16 @@ from astar import astar_algorithm
 from database import login, register_user, update_favorites, update_user
 
 
-# Automatic paths relative to the project root
+# Rutas automáticas relativas a la raíz del proyecto
 BASE_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = BASE_DIR / "data"
 LOGO_PATH = BASE_DIR / "assets" / "logo_app.png"
 
-# Load nodes and edges CSV files
+# Cargar los archivos CSV de nodos y aristas
 df_nodes = pd.read_csv(DATA_DIR / "stops.csv")
 df_edges = pd.read_csv(DATA_DIR / "edges.csv")
 
-# Map station names to their (latitude, longitude) coordinates
+# Mapear nombres de estaciones a sus coordenadas (latitud, longitud)
 coordinates = {
     row["name"]: (row["lat"], row["lon"])
     for _, row in df_nodes.iterrows()
@@ -26,7 +26,7 @@ is_transfer_dict = {
     for _, row in df_nodes.iterrows()
 }
 
-# Map station names to their transit network (e.g., Línea 1, Ecovía)
+# Mapear nombres de estaciones a su red de transporte (ej., Línea 1, Ecovía)
 station_network = {
     row["name"]: str(row["network"])
     for _, row in df_nodes.iterrows()
@@ -38,12 +38,12 @@ for _, row in df_edges.iterrows():
     segment_line[(u, v)] = line
     segment_line[(v, u)] = line
 
-# Transit line colors
+# Colores de las líneas de transporte
 line_colors = {
-    "Línea 1": "#facc15",  # Yellow
-    "Línea 2": "#1FB840",  # Green
-    "Línea 3": "#dc2626",  # Red
-    "Ecovía": "#9023b7",   # Purple
+    "Línea 1": "#facc15",  # Amarillo
+    "Línea 2": "#1FB840",  # Verde
+    "Línea 3": "#dc2626",  # Rojo
+    "Ecovía": "#9023b7",   # Morado
 }
 
 route_layers = []
@@ -63,28 +63,28 @@ FAVORITES_CONFIG = [
 def update_timeline_drawer(route: list[str], travel_time: float) -> None:
     timeline_container.clear()
     with timeline_container:
-        # Header with total route time
+        # Encabezado con el tiempo total del trayecto
         with ui.row().classes("items-center gap-2 mb-3"):
             ui.icon("directions_subway", color="#f59e0b").classes("text-2xl")
             ui.label(f"Tiempo total: {travel_time} minutos").classes(
                 "text-xl font-bold text-amber-500"
             )
 
-        # Scrollable inner card for route stops
+        # Tarjeta interna con desplazamiento para las paradas de la ruta
         with ui.scroll_area().classes("w-full flex-grow rounded-xl p-4").style(
             "background-color: #0f172a;"
         ):
             with ui.column().classes("w-full gap-0"):
                 previous_line = None
                 for i, station in enumerate(route):
-                    # Determine the line color for the current segment
+                    # Determinar el color de la línea para el tramo actual
                     if i < len(route) - 1:
                         current_line = segment_line.get((station, route[i + 1]), "Línea 1")
                     else:
                         current_line = previous_line or "Línea 1"
                     current_color = line_colors.get(current_line, "#3b82f6")
 
-                    # Show transfer indicator if the line changes
+                    # Mostrar indicador de transbordo si cambia la línea
                     if previous_line is not None and current_line != previous_line:
                         with ui.row().classes("items-stretch no-wrap gap-3"):
                             with ui.column().classes("items-center w-6"):
@@ -96,7 +96,7 @@ def update_timeline_drawer(route: list[str], travel_time: float) -> None:
                                     "text-xs italic text-slate-400"
                                 )
 
-                    # Station row (dot, vertical connector line, and station name)
+                    # Fila de estación (punto, línea vertical conectora y nombre de la estación)
                     with ui.row().classes("items-stretch no-wrap gap-x-3 gap-y-0"):
                         with ui.column().classes("items-center w-6 gap-0"):
                             ui.element("div").classes(
@@ -144,7 +144,7 @@ def save_favorite() -> None:
 def user_panel() -> None:
     global favorites_open
     with ui.column().classes("w-full gap-2"):
-        # Top session/account bar
+        # Barra superior de sesión/cuenta
         with ui.row().classes(
             "w-full items-center justify-between bg-slate-900 p-2 rounded-lg border-slate-700"
         ):
@@ -165,7 +165,7 @@ def user_panel() -> None:
                     on_click=open_account,
                 ).props("dense flat").classes("text-amber-400 text-xs")
 
-        # List of 4 favorite stops
+        # Lista de 4 paradas favoritas
         if current_user is not None:
             with ui.expansion(
                 "Mis paradas favoritas",
@@ -303,7 +303,7 @@ def on_map_click(event) -> None:
     click_lat = event.args["latlng"]["lat"]
     click_lon = event.args["latlng"]["lng"]
 
-    # Find the closest station to the clicked coordinates
+    # Buscar la estación más cercana a las coordenadas del clic
     closest_station = None
     min_distance = float("inf")
     for name, (lat, lon) in coordinates.items():
@@ -312,7 +312,7 @@ def on_map_click(event) -> None:
             min_distance = distance
             closest_station = name
 
-    # Zoom-adapted distance threshold to match marker size
+    # Umbral de distancia adaptado al zoom para coincidir con el tamaño del marcador
     threshold = (0.0035 * (2 ** (12 - transit_map.zoom))) ** 2
     if closest_station and min_distance <= threshold:
         open_station_dialog(closest_station)
@@ -436,7 +436,7 @@ with ui.row().classes("w-full h-screen no-wrap p-0 gap-0 bg-slate-100"):
                     "flex-1 text-slate-300 text-xs py-2.5"
                 )
 
-        # Bottom legend
+        # Leyenda inferior
         with ui.column().classes("gap-1 text-xs text-slate-600"):
             ui.label("● Línea 1 (Talleres - Exposición)").style(
                 "color: #facc15; font-weight: bold;"
@@ -456,14 +456,14 @@ with ui.row().classes("w-full h-screen no-wrap p-0 gap-0 bg-slate-100"):
                 new_tab=True,
             ).classes("text-sky-400 hover:underline mt-2 font-medium")
 
-    # Monterrey map panel
+    # Panel del mapa de Monterrey
     transit_map = ui.leaflet(center=(25.7100, -100.3100), zoom=12).classes(
         "flex-grow h-full rounded-xl shadow-md"
     )
     transit_map.on("map-click", on_map_click)
     ui.add_head_html("<style>.leaflet-interactive { cursor: pointer !important; }</style>")
 
-    # Draw transit lines using df_edges and line_colors
+    # Dibujar las líneas de transporte usando df_edges y line_colors
     for _, edge in df_edges.iterrows():
         p1 = coordinates[edge["origin_name"]]
         p2 = coordinates[edge["destination_name"]]
@@ -480,7 +480,7 @@ with ui.row().classes("w-full h-screen no-wrap p-0 gap-0 bg-slate-100"):
             ],
         )
 
-    # Draw station markers using df_nodes
+    # Dibujar los marcadores de estaciones usando df_nodes
     for _, node in df_nodes.iterrows():
         is_transfer = "/" in str(node["network"])
         transit_map.generic_layer(
@@ -498,7 +498,7 @@ with ui.row().classes("w-full h-screen no-wrap p-0 gap-0 bg-slate-100"):
         )
 
 
-# Popup dialog for login and registration (shown on page load)
+# Diálogo emergente para inicio de sesión y registro (se muestra al cargar la página)
 with ui.dialog(value=True).props("persistent") as dialog_login:
     with ui.card().classes("w-96 p-6 gap-3 text-white").style(
         "background-color: #1d2a3f;"
@@ -510,7 +510,7 @@ with ui.dialog(value=True).props("persistent") as dialog_login:
         with ui.tab_panels(tabs, value=tab_login).classes(
             "w-full bg-transparent text-white"
         ):
-            # Tab 1: Login
+            # Pestaña 1: Inicio de sesión
             with ui.tab_panel(tab_login).classes("p-0 pt-3 gap-3 flex flex-col"):
                 in_login_email = ui.input("Correo electrónico").props(
                     'outlined bg-color="white"'
@@ -522,7 +522,7 @@ with ui.dialog(value=True).props("persistent") as dialog_login:
                     "w-full bg-blue-600 text-white font-bold"
                 )
 
-            # Tab 2: Registration
+            # Pestaña 2: Registro
             with ui.tab_panel(tab_register).classes("p-0 pt-3 gap-3 flex flex-col"):
                 in_reg_name = ui.input("Nombre").props(
                     'outlined bg-color="white"'
@@ -543,7 +543,7 @@ with ui.dialog(value=True).props("persistent") as dialog_login:
         ).classes("w-full text-slate-300")
 
 
-# Popup dialog to view and edit user account details
+# Diálogo emergente para ver y editar los datos de la cuenta del usuario
 with ui.dialog() as dialog_account:
     with ui.card().classes("w-96 p-6 gap-3 text-white").style(
         "background-color: #1d2a3f;"
@@ -573,7 +573,7 @@ with ui.dialog() as dialog_account:
             )
 
 
-# Popup dialog to display info about the station selected on the map
+# Diálogo emergente para mostrar información sobre la estación seleccionada en el mapa
 with ui.dialog() as dialog_station:
     with ui.card().classes("w-80 p-5 gap-3 text-white").style(
         "background-color: #1d2a3f;"
@@ -601,7 +601,7 @@ with ui.dialog() as dialog_station:
         )
 
 
-# Popup dialog to choose or update a favorite stop
+# Diálogo emergente para elegir o actualizar una parada favorita
 with ui.dialog() as dialog_favorite:
     with ui.card().classes("w-80 p-5 gap-3 text-white").style(
         "background-color: #1d2a3f;"
