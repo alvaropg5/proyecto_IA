@@ -20,7 +20,7 @@ coordinates = {
     row["name"]: (row["lat"], row["lon"])
     for _, row in df_nodes.iterrows()
 }
-
+#Diccionario que indica si una estación es de transbordo (True) o no (False)
 is_transfer_dict = {
     row["name"]: "/" in str(row["network"])
     for _, row in df_nodes.iterrows()
@@ -31,7 +31,7 @@ station_network = {
     row["name"]: str(row["network"])
     for _, row in df_nodes.iterrows()
 }
-
+#Diccionario que relaciona cada par de estaciones con la línea de transporte que las conecta
 segment_line = {}
 for _, row in df_edges.iterrows():
     u, v, line = row["origin_name"], row["destination_name"], row["line"]
@@ -45,8 +45,9 @@ line_colors = {
     "Línea 3": "#dc2626",  # Rojo
     "Ecovía": "#9023b7",   # Morado
 }
-
+#Lista para almacenar las capas del mapa que representan la ruta óptima trazada
 route_layers = []
+# Variables globales para el manejo de la sesión del usuario y la edición de favoritos
 current_user = None
 editing_fav_field = None
 favorites_open = False
@@ -59,7 +60,7 @@ FAVORITES_CONFIG = [
     ("fav_2", "Favorita 2", "star"),
 ]
 
-
+#Función para actualizar el panel de la línea de tiempo con la ruta y el tiempo de viaje calculado
 def update_timeline_drawer(route: list[str], travel_time: float) -> None:
     timeline_container.clear()
     with timeline_container:
@@ -139,9 +140,9 @@ def save_favorite() -> None:
         ui.notify("Parada favorita guardada", type="positive")
     dialog_favorite.close()
 
-
+#Definimos este campo como refreshable para que se actualice automáticamente cuando el usuario inicie sesión, cierre sesión o edite sus favoritos
 @ui.refreshable
-def user_panel() -> None:
+def user_panel() -> None: #Genera el panel de usuario en la interfaz, mostrando el estado de la sesión y las paradas favoritas
     global favorites_open
     with ui.column().classes("w-full gap-2"):
         # Barra superior de sesión/cuenta
@@ -175,6 +176,7 @@ def user_panel() -> None:
             ).props(
                 'dense header-class="text-xs font-semibold text-amber-400 px-3 py-2"'
             ).classes("w-full bg-slate-900 rounded-lg border border-slate-700 text-white"):
+                #Sección de favoritos expandible, mostrando cada parada favorita y permitiendo su edición
                 with ui.column().classes("w-full p-2 pt-0 gap-1.5"):
                     for field, label, icon in FAVORITES_CONFIG:
                         saved_station = getattr(current_user, field, None)
@@ -394,10 +396,11 @@ def plot_optimal_route() -> None:
     update_timeline_drawer(route, travel_time)
     route_drawer.show()
 
-
+#Título de la página y configuración del contenedor principal
 ui.page_title("Metrorrey - Ruta Óptima")
 ui.query(".nicegui-content").classes("p-0")
 
+#Drawer lateral para mostrar la ruta óptima y el tiempo de viaje
 route_drawer = ui.right_drawer(value=False, fixed=True).classes(
     "w-80 p-4 flex flex-col justify-between text-white"
 ).style("background-color: #1d2a3f;")
