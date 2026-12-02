@@ -1,4 +1,4 @@
 networkx==3.7
 nicegui==4.1.0
-pandas==3.1.1
+pandas==3.1.2
 sqlmodel==0.0.50
